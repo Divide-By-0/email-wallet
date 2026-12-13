@@ -1,0 +1,102 @@
+{
+  "chainId": 84532,
+  "source": "9c79b8186095ec7522ec2d9e58494cc97f30a223",
+  "contracts": {
+    "ECDSAOwnedDKIMRegistry": {
+      "address": "0xf5571BB46803b0E6687349B5c3866e69064996CA",
+      "transaction": "0x2b12afd329e3ae7f402c5e0278bfc2ea34430e4818e875fc6d2e09c6a408aa93"
+    },
+    "AllVerifiers": {
+      "address": "0xbD45286ebcEBFe6c55AE8e304E48BDa5358A4239",
+      "transaction": "0x5863ea2fdf7b692ddb1ee0523ef20d114fe1edfc6f0ded557facae3be58302b0"
+    },
+    "TokenRegistryImpl": {
+      "address": "0x8A48412057A4bBdc839b916A22bD276FC07A2C08",
+      "transaction": "0x37d30aa4482b753af4b1c5a40f92cdd8002997853cb08e9600296e39647db416"
+    },
+    "TokenRegistry": {
+      "address": "0xBE7d214fBE7C9692EA097334D05f518836BB126c",
+      "transaction": "0xd27d386b75c2480195e18cf1f60dfa0f8080d39c60a8dccef50c424f70a9e279"
+    },
+    "TestERC20": {
+      "address": "0x4E98ED6a1dE9f8706a4Af8A709AAa7BF978fA528",
+      "transaction": "0x5e0a22f0c4aaadfd05c899160d2d65077bf49921f7e660051ec204e138c2434a"
+    },
+    "OauthCoreImpl": {
+      "address": "0xbb22e828Bbecb1af56480C277589D9e7bc675C80",
+      "transaction": "0xe76704a7ea928a714d141cbb39515c06657e88efea6063eb7d1ce017efb35546"
+    },
+    "OauthCore": {
+      "address": "0x72c2a97235B485B051d43e34562e855946E1d733",
+      "transaction": "0xb2765ee76bc603b56a2c98704bede54be720c8a63602cd9530bc2e56c5d78202"
+    },
+    "Wallet": {
+      "address": "0x815026C9Ed97A031Ffb63DC24087da48827691D5",
+      "transaction": "0x1f35bcd77d139ed3fe260d5da38b6a9b28d48f57b41fd40d0783c53e06248110"
+    },
+    "RelayerHandlerImpl": {
+      "address": "0xF14B866c6d6F16c51855876b009485471ad9b0fb",
+      "transaction": "0x9ad85852071e809bc6870388c697fb4fd98475a198687627872ba221de0a9ef9"
+    },
+    "RelayerHandler": {
+      "address": "0x406ee8e436a0755Ea22596EfD7e80821d806aFE8",
+      "transaction": "0x3a26a8afbe9f451bcbf87e9afb2698e72cc7a4fc8ad1d484300eb591ba172d5b"
+    },
+    "ExtensionHandlerImpl": {
+      "address": "0xe87213b813F825c997728165274a2f312D7f1A54",
+      "transaction": "0xc46e80d7628dd2b2ef97ed2cf84ef1b0dc7e287864718146be8c20ad5db84225"
+    },
+    "ExtensionHandler": {
+      "address": "0xfD6204D36e085C828d149fD398CF83d76c723292",
+      "transaction": "0xe86e045386e28ed663df289ed8cfa9ad192cef5e47672f2424ccb441b8c691d3"
+    },
+    "AccountHandlerImpl": {
+      "address": "0x27D01dFc904df32d757d9dbF8F1AB89ef9f0Ae93",
+      "transaction": "0xd19e151bd012a79e6eae1a059f8984709b6041aebc58ef32cafc68cd3117e3e4"
+    },
+    "AccountHandler": {
+      "address": "0x52F3BFBEc8864d5e0AbFA6c28deF9e6A78181eB0",
+      "transaction": "0x7a27e6f6a23dc6512d95810d827cc76802b539f92673465eedd3a7ba80bde302"
+    },
+    "UnclaimsHandlerImpl": {
+      "address": "0xA9FA42582011dC17248E67756e0055B123b12834",
+      "transaction": "0x093bdca1f8bafefa2d3f781970c654932adde0e202985eaa2269f8b9a1aaec5a"
+    },
+    "UnclaimsHandler": {
+      "address": "0x0440D0c99d8f1459719f2f80155B4EB3905f997C",
+      "transaction": "0x374debb95855a20cd282165873ccd2dc48c291df6a12595735f85922b4d22cb7"
+    },
+    "DecimalUtils": {
+      "address": "0x95592FD5F47149dBe59218768bAA70218f422E51",
+      "transaction": "0x5d12e3ceeed7293841cb780e3663595cd5a911ee7cff2f072696dd9e95c9e57c"
+    },
+    "SubjectUtils": {
+      "address": "0x931DBbE2657BA3B8056b02788894c8aab1A68c1d",
+      "transaction": "0xd8542ad0df95436229ad51a7d687a267b8373b22ebf57e68b674a21548a8f153"
+    },
+    "EmailWalletCoreImpl": {
+      "address": "0x5F43F8f63634f6f3ba1Ecea6dE157f0860bEE6F8",
+      "transaction": "0xdfb27c8322619bf4adc1306a1e0296ef8aa65fc9f8e52246a8a86d5fe91d5163"
+    },
+    "EmailWalletCore": {
+      "address": "0xA10B9C9129a49F7486e7cAE52Bf2BaCCbd47FF69",
+      "transaction": "0xafc2e75c58a2358f3c7aadbbdf2dc55cb34335ce00fcce98d374aba242492001"
+    },
+    "OauthSignupExtensionImpl": {
+      "address": "0x83f2a6Da2F9b20B2e9527aA5F493843c532d6D32",
+      "transaction": "0xa7326c437a5b9d9e9aed449e1fbc86f43142254052ce50cb924fe19d8f6b14bb"
+    },
+    "OauthSignupExtension": {
+      "address": "0x9e97A0a8044bd6390A34294b8a555eABcFa8E5C8",
+      "transaction": "0x046a75126142c4fb75dad7ab5b62226d4f4e239cf9aac41d5ec53dbfa61eb6a7"
+    },
+    "OauthSigninExtensionImpl": {
+      "address": "0x126e2903c6c95Ca84A0D9FcD538B900cF2865980",
+      "transaction": "0xaafb46c2d86cd81910aeac517d1e9b252d3c7f7c88eb9d9c0a96f450f4e6bb68"
+    },
+    "OauthSigninExtension": {
+      "address": "0x8BC1777b196560ADEfAfA28B40f810bad05db8A8",
+      "transaction": "0x2e89de85611e99223c352d952dec59e5715543940089d57cac87018b001db987"
+    }
+  }
+}

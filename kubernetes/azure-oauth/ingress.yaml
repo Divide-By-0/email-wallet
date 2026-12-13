@@ -1,0 +1,35 @@
+# Apply separately after private validation. Do not publish internal mail routes.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: wallet-oauth
+  annotations:
+    cert-manager.io/cluster-issuer: ivy-wallet-acme
+spec:
+  ingressClassName: ivy-traefik
+  tls:
+    - hosts: [oauth-api.emailwallet.org]
+      secretName: wallet-oauth-tls
+  rules:
+    - host: oauth-api.emailwallet.org
+      http:
+        paths:
+          - path: /api/relayerEmailAddr
+            pathType: Exact
+            backend: &relayer
+              service:
+                name: wallet-oauth
+                port:
+                  name: http
+          - path: /api/isAccountCreated
+            pathType: Exact
+            backend: *relayer
+          - path: /api/signupOrIn
+            pathType: Exact
+            backend: *relayer
+          - path: /api/epheAddrStatus
+            pathType: Exact
+            backend: *relayer
+          - path: /api/executeEphemeralTx
+            pathType: Exact
+            backend: *relayer

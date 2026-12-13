@@ -1,0 +1,96 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: oauth-v2}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: oauth-v2}}
+  template:
+    metadata: {labels: {app: oauth-v2}}
+    spec:
+      serviceAccountName: oauth-v2
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 999
+        seccompProfile: {type: RuntimeDefault}
+      volumes:
+      - name: db
+        persistentVolumeClaim: {claimName: oauth-db}
+      - name: gateway
+        configMap: {name: oauth-gateway}
+      - name: ram
+        emptyDir: {medium: Memory, sizeLimit: 64Mi}
+      containers:
+      - name: postgres
+        image: postgres:16-bookworm
+        args: ["-c","listen_addresses=127.0.0.1","-c","log_min_error_statement=panic"]
+        securityContext: {runAsUser: 999, runAsGroup: 999, allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+        envFrom: [{secretRef: {name: postgres}}]
+        env:
+        - {name: POSTGRES_USER, value: wallet}
+        - {name: PGDATA, value: /var/lib/postgresql/data/pgdata}
+        volumeMounts: [{name: db, mountPath: /var/lib/postgresql/data}]
+        readinessProbe:
+          exec: {command: [pg_isready, -U, wallet]}
+          periodSeconds: 10
+        resources: {requests: {memory: 128Mi, cpu: 50m}, limits: {memory: 512Mi, cpu: 500m}}
+      - name: prover
+        image: REGISTRY_HOST/oauth-v2/wallet-prover-v2@sha256:f99eae1f0d979bff22050f85ec3daa15c4e2382dffbdb041b5549801e423ed8e
+        securityContext: &safe
+          runAsUser: 10001
+          allowPrivilegeEscalation: false
+          capabilities: {drop: [ALL]}
+          readOnlyRootFilesystem: true
+        readinessProbe:
+          exec: {command: [node, -e, "require('net').connect(8081,'127.0.0.1',()=>process.exit(0))"]}
+          timeoutSeconds: 5
+          periodSeconds: 25
+        resources: {requests: {memory: 3Gi, cpu: 300m}, limits: {memory: 8Gi, cpu: 1800m}}
+      - name: relayer
+        image: REGISTRY_HOST/oauth-v2/wallet-relayer@sha256:a105e5b7bf48365acd00fd9d8b49873aeed2d9bb10838c2f3c7763ff7f0fc4d5
+        securityContext: *safe
+        command: ["/bin/sh","-c","exec ./relayer run >/dev/null 2>&1"]
+        volumeMounts:
+        - {name: ram, mountPath: /app/logs}
+        - {name: ram, mountPath: /app/input_files}
+        - {name: ram, mountPath: /tmp}
+        envFrom: [{secretRef: {name: runtime}}]
+        env:
+        - {name: WEB_SERVER_ADDRESS, value: "127.0.0.1:4500"}
+        - {name: CHAIN_ID, value: "84532"}
+        - {name: CHAIN_RPC_PROVIDER, value: "https://sepolia.base.org"}
+        - {name: CHAIN_RPC_EXPLORER, value: "https://sepolia.basescan.org"}
+        - {name: CORE_CONTRACT_ADDRESS, value: "0xA10B9C9129a49F7486e7cAE52Bf2BaCCbd47FF69"}
+        - {name: FEE_PER_GAS, value: "0"}
+        - {name: INPUT_FILES_DIR_PATH, value: "./input_files/"}
+        - {name: EMAIL_TEMPLATES_PATH, value: "./eml_templates/"}
+        - {name: CIRCUITS_DIR_PATH, value: "../circuits"}
+        - {name: ONBOARDING_TOKEN_ADDR, value: "0x0000000000000000000000000000000000000000"}
+        - {name: ONBOARDING_TOKEN_DISTRIBUTION_LIMIT, value: "0"}
+        - {name: ONBOARDING_TOKEN_AMOUNT, value: "0"}
+        - {name: ONBOARDING_REPLY, value: ""}
+        - {name: SUBGRAPH_URL, value: "http://127.0.0.1:1"}
+        - {name: SAFE_API_ENDPOINT, value: "http://127.0.0.1:1"}
+        - {name: JSON_LOGGER, value: "false"}
+        - {name: SMTP_SERVER, value: "http://127.0.0.1:4501/mail"}
+        - {name: PROVER_ADDRESS, value: "http://127.0.0.1:8081"}
+        resources: {requests: {memory: 256Mi, cpu: 150m}, limits: {memory: 1Gi, cpu: 750m}}
+      - name: gateway
+        image: python:3.12-slim-bookworm
+        command: [python, -B, -u, /opt/gateway.py]
+        securityContext: *safe
+        volumeMounts: [{name: gateway, mountPath: /opt, readOnly: true}]
+        envFrom: [{secretRef: {name: mail}}, {secretRef: {name: challenge}}]
+        ports: [{name: http, containerPort: 8080}]
+        readinessProbe:
+          httpGet: {path: /api/relayerEmailAddr, port: http}
+          timeoutSeconds: 5
+          periodSeconds: 10
+        resources: {requests: {memory: 64Mi, cpu: 50m}, limits: {memory: 256Mi, cpu: 300m}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: wallet-oauth}
+spec:
+  selector: {app: oauth-v2}
+  ports: [{port: 80, name: http, targetPort: 8080}]

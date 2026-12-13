@@ -1,0 +1,53 @@
+# Render with the verified immutable image before applying in a dedicated namespace.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wallet-oauth
+spec:
+  replicas: 0
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: wallet-oauth
+  template:
+    metadata:
+      labels:
+        app: wallet-oauth
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: relayer
+          image: IMAGE_BY_DIGEST
+          ports:
+            - name: http
+              containerPort: 4500
+          envFrom:
+            - secretRef:
+                name: wallet-oauth-runtime
+          env:
+            - name: WEB_SERVER_ADDRESS
+              value: "0.0.0.0:4500"
+            - name: CHAIN_ID
+              value: "84532"
+          readinessProbe:
+            httpGet:
+              path: /api/relayerEmailAddr
+              port: http
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: wallet-oauth
+spec:
+  type: ClusterIP
+  selector:
+    app: wallet-oauth
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

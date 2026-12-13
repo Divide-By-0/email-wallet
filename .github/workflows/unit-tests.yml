@@ -1,9 +1,14 @@
 name: unit-tests
 
-on: [push]
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
 
 jobs:
   circuits:
+    if: github.event_name == 'push' || !github.event.pull_request.draft
     name: circuits
     runs-on: macos-latest
     steps:
@@ -38,6 +43,7 @@ jobs:
         run: yarn test --runInBand --no-cache
 
   contracts:
+    if: github.event_name == 'push' || !github.event.pull_request.draft
     name: contracts
     runs-on: ubuntu-latest
     steps:
@@ -58,3 +64,19 @@ jobs:
       - name: Run tests
         working-directory: packages/contracts
         run: forge test --no-match-test "testIntegration"
+
+  wallet-compatibility:
+    if: github.event_name == 'push' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test kubernetes/azure-oauth/check.test.mjs
+      - working-directory: packages/circuits/curve-check
+        run: |
+          npm ci --ignore-scripts
+          npm test
+          npm run prove
