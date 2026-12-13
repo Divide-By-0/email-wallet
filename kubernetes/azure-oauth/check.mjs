@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url';
 
 export async function check(origin, mailbox) {
   assert.match(mailbox ?? '', /^[^\s@]+@[^\s@]+$/);
-  assert(['https://oauth-api.emailwallet.org', 'http://127.0.0.1:8453'].includes(origin));
+  assert(['https://oauth-api.zk.email', 'https://oauth-api.emailwallet.org', 'http://127.0.0.1:8453'].includes(origin));
   async function request(path, options) {
     const response = await fetch(origin + '/api/' + path, {
       ...options, redirect: 'error', signal: AbortSignal.timeout(10000),

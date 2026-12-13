@@ -1,3 +1,5 @@
+The active Gmail demo uses the [fresh Base Sepolia deployment](v2/README.md). The recovery instructions below refer to the previous database and contracts.
+
 # Recover the Base Sepolia OAuth relayer on AKS
 
 These templates deliberately separate private startup and public routing. Keep this directory out of automatic deployment until recovery is complete. The old GKE manifest targets another host. Do not apply it alongside these files.
